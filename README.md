@@ -27,6 +27,20 @@ My first version ([notebook](BuyPattern_AI.ipynb)) used every column and found f
 
 This does not predict what somebody will buy.
 
+## How it fits together
+
+```mermaid
+flowchart TD
+    C[2,236 customers] --> P[Income, children, six shopping values]
+    P --> K[segments.py: three groups]
+    K --> J[segments.json]
+    J --> W[index.html]
+    Y[Your own numbers] --> W
+    W --> G[The closest group]
+    T[Test: Python and JavaScript agree] --> K
+    T --> W
+```
+
 ## Run it
 
 ```bash
