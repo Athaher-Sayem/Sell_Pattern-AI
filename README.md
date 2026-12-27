@@ -39,3 +39,7 @@ pip install pytest && pytest
 A test sends all customers through both the Python code and the page's JavaScript, and checks that every one gets the same group.
 
 The notebooks also need `matplotlib`, `seaborn`, `kneed` and `jupyter`.
+
+## Licence
+
+[MIT](LICENSE).
