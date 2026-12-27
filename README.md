@@ -1,122 +1,45 @@
-# 🛒 SmartCart Buy Pattern AI  
+# SmartCart customer groups
 
-<p align="center">
-  🚀 Machine Learning Project • 📊 Data Analysis • 🤖 Prediction System  
-</p>
+Finds groups in 2,236 customers by how they shop, and shows them on a page where you can enter your own numbers.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python">
-  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Data-Pandas-green?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Visualization-Matplotlib-red?style=for-the-badge">
-</p>
----
+**Live page:** https://athaher-sayem.github.io/Sell_Pattern-AI/
 
-## 🌐 Live Homepage
+[![CI](https://github.com/Athaher-Sayem/Sell_Pattern-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Athaher-Sayem/Sell_Pattern-AI/actions/workflows/ci.yml)
 
-Check out the project homepage that shows how the SmartCart Buy Pattern AI works:
+## The groups
 
-[https://athaher-sayem.github.io/Sell_Pattern-AI/](https://athaher-sayem.github.io/Sell_Pattern-AI/)
+| | Occasional shoppers | Deal-hunting families | Big spenders |
+|---|---|---|---|
+| Customers | 931 | 639 | 666 |
+| Average income a year | 33,160 | 55,786 | 74,544 |
+| Spent in two years | 77 | 719 | 1,238 |
+| Children at home | 1.2 | 1.3 | 0.3 |
+| Purchases with a discount | 1.9 | 4.1 | 1.2 |
+| Accepted the last offer | 9% | 14% | 24% |
 
-The homepage walks through the full pipeline — from loading customer data, through preprocessing and feature engineering, to the unsupervised learning model and visualization.
+"Accepted the last offer" was not used to make the groups. They still differ in it, so they say something useful about customers.
 
-> **Note:** The homepage is saved as `index.html` in the root of this repository. To view it live, enable GitHub Pages (Settings → Pages → Deploy from branch → main / root), then open the link above.
+## What I learned
 
----
+My first version ([notebook](BuyPattern_AI.ipynb)) used every column and found four groups. They looked good in the plot, but they were mostly low or high spending, with or without a partner. Partner status was in the data twice, as two opposite columns, so it counted double.
 
-## 📌 Overview  
-SmartCart Buy Pattern AI is a machine learning project that analyzes customer purchase behavior and predicts buying patterns.  
+`segments.py` uses only income, children and six values about shopping. I chose three groups because they are easy to explain and stable: made again from half of the customers, they agree 98% (adjusted Rand index). Their silhouette score is 0.34, so the groups overlap. Customers do not fall into three clean boxes.
 
-It helps to understand:
-- 🛍️ What customers buy  
-- ⏰ When they buy  
-- 🔁 How often they buy  
+This does not predict what somebody will buy.
 
-This can improve:
-- 🎯 Product recommendations  
-- 📈 Sales strategies  
-- 💡 Customer experience  
-
----
-
-## 📂 Project Structure  
-
-├── BuyPattern_AI.ipynb  
-├── BuyPatternTest.ipynb  
-├── smartcart_customers.csv  
-├── README.md  
-
----
-
-## ⚙️ Features  
-
-- 🔍 Data preprocessing  
-- 📊 Pattern analysis  
-- 🤖 Machine learning model  
-- 🔮 Prediction system  
-- 📉 Data visualization  
-
----
-
-## 🧠 Technologies Used  
-
-- Python  
-- Pandas  
-- NumPy  
-- Scikit-learn  
-- Matplotlib  
-- Seaborn  
-- Jupyter Notebook  
-
----
-
-## 📊 Dataset  
-
-The dataset contains customer shopping data such as:
-- Customer ID  
-- Purchase frequency  
-- Product categories  
-- Buying patterns  
-
----
-
-## 🚀 How to Run  
-
-1. Install dependencies:
+## Run it
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib seaborn
+pip install -r requirements.txt
+python segments.py              # makes segments.json again
+python -m http.server           # then open http://localhost:8000
+pip install pytest && pytest
 ```
 
-2. Run Jupyter Notebook:
+A test sends all customers through both the Python code and the page's JavaScript, and checks that every one gets the same group.
 
-```bash
-jupyter notebook
-```
+The notebooks also need `matplotlib`, `seaborn`, `kneed` and `jupyter`.
 
-3. Open the files:
+## Licence
 
-- `BuyPattern_AI.ipynb`  
-- `BuyPatternTest.ipynb`  
-
----
-
-## 📈 Future Improvements  
-
-- 🚀 Add deep learning models  
-- 🌐 Real-time prediction  
-- 📊 Web dashboard  
-- 🛒 E-commerce integration  
-
----
-
-## 👨‍💻 Author  
-
-Athaher Sayem  
-CSE Student | Competitive Programmer | Future Full Stack Developer  
-
----
-
-## ⭐ Contribute  
-
-Feel free to fork this repository and improve it!
+[MIT](LICENSE).
